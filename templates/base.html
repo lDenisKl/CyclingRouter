@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интересные велосипедные маршруты в городах Ухта, Сосногорск и окрестностях">
+  <meta name="keywords" content="велосипед, маршрут, поездка, куда поехать, красивый вид, Ухта, Сосногорск, Подгорный, Ветлосян, Аэропорт, Шудаяг, Пожня">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='css/styles.css')}}" />
+  <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='css/noscript.css') }}" />
+  <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css')}}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome.min.css') }}" />
+  <link type="image/x-icon" rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico')}}" />
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js" integrity="sha512-q583ppKrCRc7N5O0n2nzUiJ+suUv7Et1JGels4bXOaMFQcamPk9HjdUknZuuFjBNs7tsMuadge5k9RzdmO+1GQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+{% block head %}{% endblock head %}
+{% block title -%}
+<title>Веломаршруты {{ ' - ' + (title | upper) if title else 'г. Ухта'}}</title>
+{% endblock title %}
+</head>
+<body>
+<div class="container-fluid">
+{% include '_header.html' -%}
+<a id='btnscroll' href='#'></a>
+{% block content -%}
+{% endblock -%}
+  <div class="row row-cols-1">
+    {% if rnd_img %}
+      <a href="{{ url_for('velo_route', id=rnd_img[1][0]) }}"><button type="button" style='font-family: "Montserrat Alternates";' class="medium btn btn-lg btn-block btn-outline-secondary text-decoration-none">Случайный маршрут</button></a>
+    {% endif %}
+  </div>
+</div>
+</body>
+
+<footer class="text-center text-white" style="background-color: #caced1;">
+
+    <section class=''>
+      <div class='py-4'>
+        <div class="d-flex justify-content-center">
+          <a href="https://vk.com/legionkomi" target="_blank" title='"Легион" клуб веломарафонцев'><img class='footer_link' src='{{ url_for('static', filename='images/legion.jpg')}}' alt='"Легион" клуб веломарафонцев'></a>
+          <a href="https://vk.com/timanvelo" target="_blank" title='Велоклуб "Тиман"'><img class='footer_link' src='{{ url_for('static', filename='images/timanvelo.jpg') }}' alt='Велоклуб "Тиман"'></a>
+          <a href="https://vk.com/veloukhta" target="_blank" title='סּﮗסּ ВелоУхта סּﮗסּ'><img class='footer_link' src='{{ url_for('static', filename='images/velouhta.jpg') }}' alt='סּﮗסּ ВЕЛО УХТА סּﮗסּ (перезагрузка)'></a>
+        </div>
+      </div>
+    </section>
+
+
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+    © 2023 Copyright:
+    <a class="text-white" href="{{ url_for('about_view')}}">Веломаршруты</a>
+  </div>
+  <!-- Copyright -->
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script>
+  var up_btn=document.getElementById('btnscroll');
+  window.onscroll = function(){
+    scrollFunction();
+  };
+  function scrollFunction() {
+    if (document.body.scrollTop > 40 || document.documentElement.scrollTop>250) {
+      up_btn.style.display = "block";
+    } else {
+      up_btn.style.display = "";
+    };
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/wow-1.3/wow.min.js') }}"></script>
+<script> wow = new WOW(); wow.init(
+ {
+   boxClass:     'wow',      // default
+   animateClass: 'animated', // default
+   offset:       0,          // default
+   mobile:       true,       // default
+   live:         true        // default
+ }
+);</script>
+</html>

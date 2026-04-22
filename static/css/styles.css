@@ -1,0 +1,142 @@
+* {
+	box-sizing: border-box;
+}
+.container-fluid {
+	margin: 0 !important;
+/*	padding: 0 !important; */
+	box-sizing: border-box;
+}
+body 
+{
+/*	background: url(pattern0.jpg) repeat;*/
+    background-color: #EDEDED !important;  
+}
+
+h1 {
+/*	font-size: 7vw !important;*/
+	
+	font-weight: 100 !important; 
+}
+.fs_title {
+	font-size: calc(100% + 1vw + 1vh);
+}
+
+.map {
+	height: 60vh;
+}
+
+.light{
+	background-color: #EDEDED;
+}
+
+.dark {
+	/*color: white;*/
+	background-color: #D9D9D9;
+}
+
+
+a {
+	text-decoration: none;
+	color: black !important;
+}
+
+a:hover {
+	text-decoration: none !important;
+}
+
+.menu_link {
+	font-size: 1.4em;
+	letter-spacing: 0.9px;
+}
+
+.footer_link {
+	border: 1px solid;
+	border-radius: 10px;
+	height: 100px;
+	width: 100px;
+	margin: 5px;
+}
+
+#btnscroll {
+	display: none;
+/*	border: 2px gray dashed; */
+	color: black !important;
+	border-radius: 50%;
+	position: fixed;
+	bottom: 15%;
+	right: 6%;
+	height: 60px;
+	width: 60px;
+	z-index:99;
+	cursor: pointer;
+	background: url(wheel-c.svg) no-repeat;
+}
+
+#btnscroll:hover {
+	color: aqua;
+	background-color: gray;
+}
+
+.info-block-wrapper .fa {
+	width: 16vw;
+	min-width: 40px;
+	max-width: 70px;
+}
+
+.box1 {
+	width: 95%;
+    height: 100px; 
+	margin: 0px auto;
+  }
+  
+  .shadow-bottom-curved {
+	position: relative;
+  }
+  
+  .shadow-bottom-curved::before,
+  .shadow-bottom-curved::after {
+	  z-index: -1;
+	  position: absolute;
+	  content: "";
+	  bottom: 15px;
+	  left: 10px;
+	  width: 50%;
+	  top: 80%;
+	  max-width: 300px;
+	  background: #777;
+	  box-shadow: 0 15px 10px #777;
+	  transform: rotate(-4deg);
+  }
+  
+  .shadow-bottom-curved::after {
+	  transform: rotate(4deg);
+	  right: 10px;
+	  left: auto;
+	  
+	  
+  }
+
+
+  @media (min-width: 300px) {  
+	
+    header {font-size: 14px;}
+  }
+
+  @media (min-width: 544px) {  
+    header {font-size: 16px;}
+  }
+
+  /* Medium devices (tablets, 768px and up) */
+  @media (min-width: 768px) {  
+
+  }
+
+  /* Large devices (desktops, 992px and up) */
+  @media (min-width: 992px) { 
+    .class-name {font-size: 40px;}
+  }
+
+  /* Extra large devices (large desktops, 1200px and up) */
+  @media (min-width: 1200px) {  
+    .class-name {font-size: 48px;}
+  }

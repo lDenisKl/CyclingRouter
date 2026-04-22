@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Веломаршрут {{ ' - ' + items.title if items.title }}</title>
+{% endblock %}
+
+{% block content -%}
+{{ super() }}
+
+{% if items %}
+
+{% include '_info_block.html' -%}
+    
+<div class='row row-cols-1 mx-1 px-md-5 my-2'>
+    <div class="map">{{ items.map | safe}} </div>
+</div>
+{% include '_img_block.html' -%}
+
+{% else %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Упс!</h1>
+    <p class="lead">К сожалению, по этому направлению пока нет маршрутов</p>
+</div>
+{% endif %}
+
+{% endblock content -%}

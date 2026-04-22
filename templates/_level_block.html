@@ -1,0 +1,25 @@
+<div class="row row-cols-1">
+<div style='font-family: "Montserrat Alternates";' class="accordion" id="accordionExample">
+    <div class="card">
+      <div class="p-1 card-header" id="headingOne">
+        <h2 class="mb-0">
+          <button class="btn btn-lg btn-block text-center text-decoration-none" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            Классификация уровней сложности
+          </button>
+        </h2>
+      </div>
+      <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionExample">
+        <div class="card-body">
+            <dl class="row">
+                <dd class="p-0 text-nowrap col-sm-1 d-none d-md-block">Уровень</dd>
+                <dd class="col-sm-11 d-none d-md-block">Описание</dd>
+{% for key, level in levels.items() -%}
+                  <dt class="col-sm-1"><span class="d-sm-none">Уровень </span>{{ level.name }}</dt>
+                  <dd class="col-sm-11">{{ level.description | safe}}</dd>
+{% endfor -%}
+            </dl>
+        </div>
+      </div>
+    </div>
+</div>
+</div>

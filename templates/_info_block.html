@@ -1,0 +1,18 @@
+<div class="info-block-wrapper">
+<div class="row row-cols-1">
+    <div class="col text-center py-3 dark">
+    <h1 style='font-family: "Montserrat Alternates";' class="semibold fs_title pt-3">{{ info_block.title }}</h1>
+{% if items %}{% if items.length %}
+    <div style='font-family: "Montserrat Alternates";' class="row row-cols-1 row-cols-sm-2 row-cols-md-4 justify-content-center pl-5 pl-sm-0">
+        <div class="col-md-auto px-sm-1 text-left d-flex align-items-center"><i class='text-center fa fa-map-marker fa-2x'></i>{{ items.length }}</div>
+        <div class="col-md-auto px-sm-1 text-left d-flex align-items-center"><i class='text-center fa fa-wrench fa-2x'></i>{{items.level}} уровень сложности</div>
+        <div class="col-md-auto px-sm-1 text-left d-flex align-items-center"><i class='text-center fa fa-picture-o fa-2x'></i> {{ items.coverage}}</div>
+        <div class="col-md-auto px-sm-1 text-left d-flex align-items-center"><i class='text-center fa fa-user-o fa-2x'"></i>{{ items.age }}</div>
+    </div>
+{% endif %}{% endif %}
+{% for string in info_block.info_text %}{% if string %}
+<p class="lead">{{ string | safe }}</p>
+{% endif %}{% endfor %}
+</div>
+</div>
+</div>

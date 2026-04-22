@@ -1,0 +1,20 @@
+{% for item in items.content -%}
+<div class="img-block-wrapper m-0">
+<div class="row row-cols-md-3 py-3 justify-content-center {{ loop.cycle('light','dark') }} wow animate__fadeIn" data-wow-duration='1s'>
+{% if items.content[item].img_file_name -%}
+    <div class="col-md-5 col-lg-5 {{ 'mx-auto' if not items.content[item].caption }} {{ loop.cycle('','order-md-last') }}">
+        <div class="align-items-center mw-75 d-flex shadow p-0" > 
+            <img data-src="{{ url_for('static', filename='images/'+items.content[item].img_file_name) }}" class=" img-fluid rounded lazyload" alt="{{ items.content[item].alt if items.content[item].alt else 'фото'}}"> 
+        </div>
+    </div>
+{% endif -%}
+{% if items.content[item].caption -%}
+  <div class=" {{ 'col' if items.content[item].img_file_name }}">
+    <div class="h-100 align-items-center d-flex">
+        <span style='font-family: "Montserrat Alternates";' class="regular w-100 text-center {{ loop.cycle('text-md-left', 'text-md-right') }} wow animate__FadeIn" data-wow-duration='3s'>{{ items.content[item].caption }} </span>
+    </div>
+  </div>
+{% endif -%}
+</div>
+</div>
+{% endfor %}
